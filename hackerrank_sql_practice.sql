@@ -1,12 +1,13 @@
-SELECT
-    CASE
-        WHEN Grade<8 THEN NULL 
-        ELSE Students.Name
-    END,
-Grades.Grade,Marks
-FROM Students
-INNER JOIN Grades
-ON Students.Marks BETWEEN Grades.Min_Mark AND Grades.Max_Mark
-ORDER BY Grade DESC, Name ASC;
+SELECT Submissions.hacker_id,name
+FROM Submissions
+INNER JOIN Challenges
+ON Submissions.challenge_id = Challenges.challenge_id 
+INNER JOIN Difficulty 
+ON Challenges.diFficultY_level = Difficulty.difficulty_level
+INNER JOIN Hackers ON Submissions.hacker_id = Hackers.hacker_id
+WHERE Submissions.score = Difficulty.score
+GROUP BY Submissions.hacker_id,name
+HAVING COUNT(Submissions.score)>1
+ORDER BY COUNT(Submissions.score) DESC, Submissions.hacker_id ASC;
 
 
