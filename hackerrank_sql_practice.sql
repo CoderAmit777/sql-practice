@@ -1,22 +1,14 @@
-SELECT id,age,coins_needed,power
-FROM Wands
-INNER JOIN Wands_Property
-ON Wands.code = Wands_Property.code AND Wands_Property.is_evil = 0
-WHERE (age,coins_needed,power) IN (SELECT age, MIN(coins_needed),power
-FROM Wands
-INNER JOIN Wands_Property
-ON Wands.code = Wands_Property.code
-GROUP BY Wands_Property.age,power
-ORDER by age DESC)
-ORDER BY power DESC, age DESC;
-/*
-SELECT MIN(coins_needed)
-FROM Wands
-INNER JOIN Wands_Property
-ON Wands.code = Wands_Property.code AND Wands_Property.is_evil = 0
-GROUP BY Wands.code,power
-ORDER by power DESC;
-*/
-
+WITH TABLE_1 AS (SELECT Hackers.hacker_id,name,COUNT(challenge_id) AS MAX_SCORE
+FROM Hackers
+INNER JOIN Challenges
+ON Hackers.hacker_id = Challenges.hacker_id
+GROUP BY Hackers.hacker_id,name)
+SELECT hacker_id,name,MAX_SCORE
+FROM TABLE_1
+WHERE MAX_SCORE = (SELECT MAX(MAX_SCORE) FROM TABLE_1)
+OR MAX_SCORE IN (SELECT MAX_SCORE FROM TABLE_1 
+GROUP BY MAX_SCORE
+HAVING COUNT(MAX_SCORE) = 1 )
+ORDER BY MAX_SCORE DESC, hacker_id ASC;
 
 
