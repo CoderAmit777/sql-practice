@@ -1,14 +1,14 @@
-WITH TABLE_1 AS (SELECT Hackers.hacker_id,name,COUNT(challenge_id) AS MAX_SCORE
-FROM Hackers
-INNER JOIN Challenges
-ON Hackers.hacker_id = Challenges.hacker_id
-GROUP BY Hackers.hacker_id,name)
-SELECT hacker_id,name,MAX_SCORE
+WITH TABLE_1 AS (SELECT Submissions.hacker_id,name,challenge_id,max(score) AS total
+FROM Submissions
+INNER JOIN Hackers
+ON Hackers.hacker_id = Submissions.hacker_id
+GROUP BY Submissions.hacker_id,challenge_id,name
+ORDER BY Hackers.hacker_id,challenge_id ASC)
+SELECT hacker_id,name,sum(total)
 FROM TABLE_1
-WHERE MAX_SCORE = (SELECT MAX(MAX_SCORE) FROM TABLE_1)
-OR MAX_SCORE IN (SELECT MAX_SCORE FROM TABLE_1 
-GROUP BY MAX_SCORE
-HAVING COUNT(MAX_SCORE) = 1 )
-ORDER BY MAX_SCORE DESC, hacker_id ASC;
+GROUP BY hacker_id,name
+HAVING sum(total)>0
+ORDER BY sum(total) DESC, hacker_id ASC;
+
 
 
