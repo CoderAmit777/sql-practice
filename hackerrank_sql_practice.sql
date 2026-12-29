@@ -1,11 +1,17 @@
-WITH TABLE_1  AS (SELECT Start_Date,End_Date, ROW_NUMBER() OVER (ORDER BY Start_Date ASC) AS GPRW
-FROM Projects),
-TABLE_2 AS (SELECT (Start_Date-INTERVAL GPRW DAY) AS GP,MIN(Start_Date) AS Start_Date,MAX(End_Date) AS End_Date
+WITH TABLE_1 AS (SELECT A2.Name AS STU_NAME,P2.salary as stu_salary,A1.Name AS FRI_NAME,P1.salary AS fri_salary
+FROM Students AS A1
+INNER JOIN Friends
+ON A1.ID = Friends.Friend_ID
+INNER JOIN Students AS A2
+ON A2.ID = Friends.ID
+INNER JOIN Packages AS P1
+ON A1.ID = P1.ID
+INNER JOIN Packages AS P2
+ON A2.ID = P2.ID)
+SELECT STU_NAME
 FROM TABLE_1
-GROUP BY GP)
-SELECT Start_Date,End_Date
-FROM TABLE_2
-ORDER BY DATEDIFF(End_Date,Start_Date), Start_Date ASC;
+WHERE fri_salary>stu_salary
+ORDER BY fri_salary;
 
 
 
